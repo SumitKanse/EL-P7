@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Profiles Directory</title>
+    <style>
+        /* Modern, professional styling for the entire page */
+        body {
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #f0f4f8; /* A very light gray background */
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 960px;
+            text-align: center;
+            padding: 3rem;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Header styling */
+        h1 {
+            color: #1a237e; /* A deep blue for a professional look */
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            color: #616161;
+            font-size: 1.1rem;
+            margin-top: 0;
+            margin-bottom: 2rem;
+        }
+
+        /* Styling for the button */
+        #reload-button {
+            padding: 12px 24px;
+            background-color: #5c6bc0; /* A soft, professional blue */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #reload-button:hover {
+            background-color: #3949ab;
+            transform: translateY(-2px);
+        }
+
+        /* Styling for the loading indicator */
+        .loading {
+            font-size: 1.2rem;
+            color: #78909c;
+            margin-top: 1rem;
+        }
+        
+        /* Styling for the list of profiles */
+        #profiles-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            text-align: left;
+        }
+
+        /* Styling for each individual profile card */
+        .profile-card {
+            padding: 1.5rem;
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-card h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .profile-card .profession {
+            color: #78909c;
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .profile-card .city {
+            color: #424242;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .profile-card .bio {
+            color: #555;
+            margin-bottom: 0;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Maharashtrian Profiles</h1>
+        <p class="subtitle">Showcasing a directory of fictional professionals.</p>
+        <p>Elevate labs Sumit</p>
+        <button id="reload-button">Load More Profiles</button>
+
+        <!-- Container where the fetched data will be displayed -->
+        <div id="profiles-container">
+            <div class="loading">Fetching profiles...</div>
+        </div>
+    </div>
+
+    <script>
+        const profilesContainer = document.getElementById('profiles-container');
+        const reloadButton = document.getElementById('reload-button');
+        
+        // This is the mock data. In a real application, this would come from an API endpoint.
+        const mockApiData = [
+            {
+                name: "Ritesh Deshmukh",
+                city: "Pune",
+                profession: "Software Engineer",
+                bio: "An experienced developer specializing in web technologies and cloud architecture. Passionate about building scalable and efficient applications.",
+            },
+            {
+                name: "Priya Kulkarni",
+                city: "Mumbai",
+                profession: "Graphic Designer",
+                bio: "A creative designer with a flair for visual storytelling. Focuses on branding, UI/UX, and digital art.",
+            },
+            {
+                name: "Sumit Kanse",
+                city: "Mumbai",
+                profession: "Financial Analyst",
+                bio: "Expert in market analysis and investment strategies. Helps clients make informed financial decisions for long-term growth.",
+            },
+            {
+                name: "Sneha Jadhav",
+                city: "Nashik",
+                profession: "Architect",
+                bio: "Designs sustainable and modern living spaces. Believes in creating functional yet aesthetically pleasing environments.",
+            },
+            {
+                name: "Rahul Chavan",
+                city: "Kolhapur",
+                profession: "Marketing Manager",
+                bio: "Leads digital marketing campaigns and brand development. Skilled in content strategy and social media engagement.",
+            },
+            {
+                name: "Kavita Shinde",
+                city: "Aurangabad",
+                profession: "Data Scientist",
+                bio: "Specializes in machine learning and predictive modeling. Uses data-driven insights to solve complex business problems.",
+            },
+        ];
+
+        // Function to fetch and display profiles
+        function fetchAndDisplayProfiles() {
+            // Clear the container and show a loading message
+            profilesContainer.innerHTML = '<div class="loading">Fetching profiles...</div>';
+
+            // Use a setTimeout to simulate a network delay of 1.5 seconds
+            setTimeout(() => {
+                profilesContainer.innerHTML = ''; // Clear the loading message
+
+                mockApiData.forEach(profile => {
+                    // Create the HTML elements for a profile card
+                    const profileCard = document.createElement('div');
+                    profileCard.classList.add('profile-card');
+
+                    const profileName = document.createElement('h3');
+                    profileName.textContent = profile.name;
+
+                    const profileProfession = document.createElement('p');
+                    profileProfession.classList.add('profession');
+                    profileProfession.textContent = profile.profession;
+                    
+                    const profileCity = document.createElement('p');
+                    profileCity.classList.add('city');
+                    profileCity.innerHTML = `<strong>City:</strong> ${profile.city}`;
+                    
+                    const profileBio = document.createElement('p');
+                    profileBio.classList.add('bio');
+                    profileBio.textContent = profile.bio;
+
+                    // Append the elements to the card
+                    profileCard.appendChild(profileName);
+                    profileCard.appendChild(profileProfession);
+                    profileCard.appendChild(profileCity);
+                    profileCard.appendChild(profileBio);
+
+                    // Append the complete card to the main container
+                    profilesContainer.appendChild(profileCard);
+                });
+            }, 1500); // 1.5 second delay
+        }
+
+        // Call the function when the page loads
+        document.addEventListener('DOMContentLoaded', fetchAndDisplayProfiles);
+
+        // Add a click event listener to the reload button
+        reloadButton.addEventListener('click', fetchAndDisplayProfiles);
+    </script>
+
+</body>
+</html>
